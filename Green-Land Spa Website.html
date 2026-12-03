@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Land Spa | Luxury Wellness & Massage in Banani, Dhaka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #0A0A0C;
+            --bg-surface: #131318;
+            --bg-card: #18181F;
+            --accent: #D4AF37;
+            --accent-light: #F3E5AB;
+            --accent-dark: #AA8020;
+            --accent-glow: rgba(212, 175, 55, 0.32);
+            --accent-border: rgba(212, 175, 55, 0.30);
+            --accent-soft: rgba(212, 175, 55, 0.12);
+            
+            /* Icon Box Background - Defaults to accent-soft */
+            --icon-box-bg: var(--accent-soft);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: #F4F4F6;
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+        }
+
+        .font-serif-luxury {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Dynamic Accent Utilities */
+        .accent-text { color: var(--accent); }
+        .accent-light-text { color: var(--accent-light); }
+        .accent-gradient-text {
+            background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 55%, var(--accent-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .accent-gradient-bg {
+            background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 50%, var(--accent-dark) 100%);
+            color: #0A0A0C;
+        }
+        .accent-soft-bg { background-color: var(--accent-soft); }
+        .accent-border { border: 1px solid var(--accent-border); }
+        .accent-border-strong { border: 2px solid var(--accent); }
+        .accent-glow { box-shadow: 0 0 32px var(--accent-glow); }
+        
+        .surface-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--accent-border);
+            transition: all 0.3s ease;
+        }
+        .surface-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px -8px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        /* Service Icon Box Style */
+        .service-icon {
+            background-color: var(--icon-box-bg) !important;
+            border: 1px solid var(--accent-border);
+            transition: all 0.3s ease;
+        }
+
+        .dark-map-frame { filter: invert(90%) hue-rotate(180deg) contrast(95%); }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0A0A0C; }
+        ::-webkit-scrollbar-thumb { background: #2A2A34; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        #adminPanel { transition: transform 0.3s ease, opacity 0.3s ease; }
+        #adminPanel.hidden { display: none; }
+
+        .form-input {
+            background-color: #0A0A0C;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            border-radius: 0.75rem;
+            padding: 0.65rem 1rem;
+            font-size: 0.875rem;
+            width: 100%;
+            transition: border-color 0.2s;
+        }
+        .form-input:focus { outline: none; border-color: var(--accent); }
+        .form-input::placeholder { color: #6B7280; }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-black pb-24 md:pb-0">
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="logoUploadInput" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'logo')">
+    <input type="file" id="bgUploadInput" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'bg')">
+
+    <!-- Top Sticky Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#0A0A0C]/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <a href="#" class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-full overflow-hidden accent-border-strong flex-shrink-0 bg-black">
+                    <img id="headerLogoImg" alt="Green Land Spa" class="w-full h-full object-cover">
+                </div>
+                <div class="truncate">
+                    <span class="block font-serif-luxury text-sm sm:text-lg font-bold tracking-wider accent-gradient-text truncate">
+                        <span class="lang-en" id="navBrandEn">GREEN LAND SPA</span>
+                        <span class="lang-bn hidden" id="navBrandBn">গ্রীনল্যান্ড স্পা</span>
+                    </span>
+                    <span class="block text-[10px] tracking-[0.2em] text-gray-400 uppercase">Banani • Dhaka</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
+                <a href="#services" class="hover:text-white transition-colors">
+                    <span class="lang-en">Services</span>
+                    <span class="lang-bn hidden">সার্ভিসসমূহ</span>
+                </a>
+                <a href="#packages" class="hover:text-white transition-colors">
+                    <span class="lang-en">Packages</span>
+                    <span class="lang-bn hidden">প্যাকেজসমূহ</span>
+                </a>
+                <a href="#booking" class="hover:text-white transition-colors">
+                    <span class="lang-en">Online Booking</span>
+                    <span class="lang-bn hidden">অনলাইন বুকিং</span>
+                </a>
+                <a href="#location" class="hover:text-white transition-colors">
+                    <span class="lang-en">Location</span>
+                    <span class="lang-bn hidden">ঠিকানা</span>
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+                <button onclick="toggleAdminPanel()" class="px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold accent-soft-bg accent-border accent-light-text hover:brightness-110 transition-all flex items-center gap-1.5" title="সম্পূর্ণ ওয়েবসাইট এডিট করুন">
+                    <i class="fa-solid fa-user-shield accent-text"></i>
+                    <span class="lang-en">Admin Edit</span>
+                    <span class="lang-bn hidden">অ্যাডমিন এডিট</span>
+                </button>
+
+                <button onclick="toggleCustomPanel()" class="flex px-2.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/15 text-gray-200 hover:bg-white/10 transition-colors items-center gap-1.5" title="ছবি ও কালার পরিবর্তন করুন">
+                    <i class="fa-solid fa-palette accent-text"></i>
+                    <span class="lang-en hidden sm:inline">Theme</span>
+                </button>
+
+                <button onclick="toggleLanguage()" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/15 text-gray-200 hover:bg-white/10 transition-colors flex items-center gap-1">
+                    <i class="fa-solid fa-globe accent-text"></i>
+                    <span id="langBtnText">বাংলা</span>
+                </button>
+
+                <a id="headerWhatsappBtn" href="#" target="_blank" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full accent-gradient-bg font-bold text-xs shadow-lg hover:brightness-110 transition-all">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span class="lang-en">Book Now</span>
+                    <span class="lang-bn hidden">বুকিং করুন</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Customization Drawer -->
+    <div id="customPanel" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+        <div class="bg-[#131318] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 accent-border shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg accent-soft-bg flex items-center justify-center accent-text">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-white">
+                            <span class="lang-en">Theme & Photo Settings</span>
+                            <span class="lang-bn hidden">থিম ও ছবি সেটিংস</span>
+                        </h3>
+                    </div>
+                </div>
+                <button onclick="toggleCustomPanel()" class="w-8 h-8 rounded-full bg-white/10 text-gray-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Logo & BG Image -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2.5">
+                        <i class="fa-solid fa-image accent-text mr-1.5"></i>
+                        <span class="lang-en">Logo & Background Image</span>
+                        <span class="lang-bn hidden">লোগো ও ব্যাকগ্রাউন্ড ছবি</span>
+                    </label>
+                    <div class="grid grid-cols-2 gap-3 mb-3">
+                        <button type="button" onclick="document.getElementById('logoUploadInput').click()" class="p-3 rounded-xl bg-[#1A1A22] hover:bg-[#22222C] accent-border text-left transition-all flex items-center gap-3">
+                            <img id="previewMiniLogo" alt="Logo" class="w-10 h-10 rounded-full object-cover border border-white/20 flex-shrink-0">
+                            <div>
+                                <span class="block text-xs font-bold text-white">
+                                    <span class="lang-en">Change Logo</span>
+                                    <span class="lang-bn hidden">লোগো বদলান</span>
+                                </span>
+                            </div>
+                        </button>
+                        <button type="button" onclick="document.getElementById('bgUploadInput').click()" class="p-3 rounded-xl bg-[#1A1A22] hover:bg-[#22222C] accent-border text-left transition-all flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg overflow-hidden border border-white/20 flex-shrink-0">
+                                <img id="previewMiniBg" alt="BG" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-white">
+                                    <span class="lang-en">Change BG</span>
+                                    <span class="lang-bn hidden">ব্যাকগ্রাউন্ড বদলান</span>
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <button onclick="document.getElementById('bgUploadInput').click()" class="w-full py-2.5 rounded-xl accent-soft-bg text-white font-bold text-sm hover:brightness-110 transition-all border border-[var(--accent-border)] flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-upload"></i>
+                        <span class="lang-en">Upload Custom Background Image</span>
+                        <span class="lang-bn hidden">নতুন ব্যাকগ্রাউন্ড ছবি আপলোড করুন</span>
+                    </button>
+                </div>
+
+                <!-- Custom Icon Box Color -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">
+                        <i class="fa-solid fa-fill-drip accent-text mr-1.5"></i>
+                        <span class="lang-en">Custom Icon Box Color</span>
+                        <span class="lang-bn hidden">আইকন বক্সের কাস্টম কালার</span>
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="text" id="iconColorInput" placeholder="e.g. #FF0000 or transparent" class="flex-1 px-3.5 py-2 rounded-xl bg-[#0A0A0C] border border-white/15 text-white text-sm focus:outline-none focus:border-amber-400">
+                        <button type="button" onclick="saveIconColor()" class="px-4 py-2 rounded-xl accent-gradient-bg font-bold text-xs">Apply</button>
+                    </div>
+                    <p class="text-[10px] text-gray-400 mt-1">Type any Hex color code (e.g. #FF0000) or 'transparent' for no background.</p>
+                </div>
+
+                <!-- Accent Colors (8 Colors) -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">
+                        <i class="fa-solid fa-swatchbook accent-text mr-1.5"></i>
+                        <span class="lang-en">Accent Themes</span>
+                        <span class="lang-bn hidden">থিম কালার</span>
+                    </label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="applyAccentTheme('gold')" data-theme-btn="gold" class="theme-choice-btn p-2 rounded-xl bg-[#1A1A22] border border-white/10 text-left flex items-center gap-2 hover:border-amber-400 transition-all">
+                            <span class="w-6 h-6 rounded-full flex-shrink-0 border border-white/30" style="background: linear-gradient(135deg, #F3E5AB, #D4AF37);"></span>
+                            <span class="block text-xs font-bold text-white">Royal Gold</span>
+                        </button>
+                        <button type="button" onclick="applyAccentTheme('emerald')" data-theme-btn="emerald" class="theme-choice-btn p-2 rounded-xl bg-[#1A1A22] border border-white/10 text-left flex items-center gap-2 hover:border-emerald-400 transition-all">
+                            <span class="w-6 h-6 rounded-full flex-shrink-0 border border-white/30" style="background: linear-gradient(135deg, #6EE7B7, #10B981);"></span>
+                            <span class="block text-xs font-bold text-white">Emerald</span>
+                        </button>
+                        <button type="button" onclick="applyAccentTheme('ruby')" data-theme-btn="ruby" class="theme-choice-btn p-2 rounded-xl bg-[#1A1A22] border border-white/10 text-left flex items-center gap-2 hover:border-rose-400 transition-all">
+                            <span class="w-6 h-6 rounded-full flex-shrink-0 border border-white/30" style="background: linear-gradient(135deg, #FDA4AF, #E11D48);"></span>
+                            <span class="block text-xs font-bold text-white">Ruby Red</span>
+                        </button>
+                        <button type="button" onclick="applyAccentTheme('copper')" data-theme-btn="copper" class="theme-choice-btn p-2 rounded-xl bg-[#1A1A22] border border-white/10 text-left flex items-center gap-2 hover:border-amber-500 transition-all">
+                            <span class="w-6 h-6 rounded-full flex-shrink-0 border border-white/30" style="background: linear-gradient(135deg, #FDE68A, #D97706);"></span>
+                            <span class="block text-xs font-bold text-white">Copper</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">
+                        <i class="fa-brands fa-whatsapp accent-text mr-1.5"></i>
+                        <span class="lang-en">WhatsApp Number</span>
+                        <span class="lang-bn hidden">হোয়াটসঅ্যাপ নম্বর</span>
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="tel" id="phoneInput" placeholder="8801700000000" class="flex-1 px-3.5 py-2 rounded-xl bg-[#0A0A0C] border border-white/15 text-white text-sm focus:outline-none focus:border-amber-400">
+                        <button type="button" onclick="savePhoneNumber()" class="px-4 py-2 rounded-xl accent-gradient-bg font-bold text-xs">Save</button>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                    <button type="button" onclick="resetCustomization()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-red-500/20 text-gray-300 hover:text-red-300 text-xs font-medium transition-colors">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+                    </button>
+                    <button type="button" onclick="toggleCustomPanel()" class="px-5 py-2 rounded-xl accent-gradient-bg font-bold text-xs">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- A-Z Admin Panel -->
+    <div id="adminPanel" class="fixed inset-0 z-[60] hidden items-start justify-center bg-black/85 backdrop-blur-sm p-0 sm:p-4 overflow-y-auto">
+        <div class="bg-[#131318] w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-7 accent-border shadow-2xl my-0 sm:my-8 max-h-[95vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 mb-5 border-b border-white/10 sticky top-0 bg-[#131318] z-10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg accent-soft-bg flex items-center justify-center accent-text">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-white">
+                            <span class="lang-en">Admin Panel – Edit Content</span>
+                            <span class="lang-bn hidden">অ্যাডমিন প্যানেল – কন্টেন্ট এডিট</span>
+                        </h3>
+                    </div>
+                </div>
+                <button onclick="toggleAdminPanel()" class="w-8 h-8 rounded-full bg-white/10 text-gray-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Brand & Hero -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest accent-text">Brand Names</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[11px] text-gray-400 block mb-1">English Name</label>
+                            <input id="adminBrandEn" class="form-input" placeholder="Green Land Spa">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-gray-400 block mb-1">বাংলা নাম</label>
+                            <input id="adminBrandBn" class="form-input" placeholder="গ্রীনল্যান্ড স্পা">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 1 -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest accent-text">Service 1</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[11px] text-gray-400 block mb-1">Name (EN)</label>
+                            <input id="adminS1NameEn" class="form-input" placeholder="Aroma Oil Massage">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-gray-400 block mb-1">নাম (BN)</label>
+                            <input id="adminS1NameBn" class="form-input" placeholder="অ্যারোমা অয়েল ম্যাসাজ">
+                        </div>
+                        <div><label class="text-[11px] text-gray-400 block mb-1">60 Min (৳)</label><input id="adminS1P60" class="form-input"></div>
+                        <div><label class="text-[11px] text-gray-400 block mb-1">90 Min (৳)</label><input id="adminS1P90" class="form-input"></div>
+                        <div><label class="text-[11px] text-gray-400 block mb-1">120 Min (৳)</label><input id="adminS1P120" class="form-input"></div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest accent-text">Service 2</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[11px] text-gray-400 block mb-1">Name (EN)</label>
+                            <input id="adminS2NameEn" class="form-input" placeholder="Traditional Thai Massage">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-gray-400 block mb-1">নাম (BN)</label>
+                            <input id="adminS2NameBn" class="form-input" placeholder="ট্র্যাডিশনাল থাই ম্যাসাজ">
+                        </div>
+                        <div><label class="text-[11px] text-gray-400 block mb-1">60 Min (৳)</label><input id="adminS2P60" class="form-input"></div>
+                        <div><label class="text-[11px] text-gray-400 block mb-1">90 Min (৳)</label><input id="adminS2P90" class="form-input"></div>
+                        <div><label class="text-[11px] text-gray-400 block mb-1">120 Min (৳)</label><input id="adminS2P120" class="form-input"></div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest accent-text">Service 3</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[11px] text-gray-400 block mb-1">Name (EN)</label>
+                            <input id="adminS3NameEn" class="form-input" placeholder="Head, Neck & Shoulder">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-gray-400 block mb-1">নাম (BN)</label>
+                            <input id="adminS3NameBn" class="form-input" placeholder="হেড, নেক ও শোল্ডার ম্যাসাজ">
+                        </div>
+                        <div><label class="text-[11px] text-gray-400 block mb-1">45 Min (৳)</label><input id="adminS3P45" class="form-input"></div>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest accent-text">Service 4</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[11px] text-gray-400 block mb-1">Name (EN)</label>
+                            <input id="adminS4NameEn" class="form-input" placeholder="Herbal Body Scrub & Steam">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-gray-400 block mb-1">নাম (BN)</label>
+                            <input id="adminS4NameBn" class="form-input" placeholder="হারবাল বডি স্ক্রাব ও স্টিম">
+                        </div>
+                        <div><label class="text-[11px] text-gray-400 block mb-1">60 Min (৳)</label><input id="adminS4P60" class="form-input"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-5 mt-6 border-t border-white/10 flex justify-end gap-3 sticky bottom-0 bg-[#131318]">
+                <button type="button" onclick="saveAdminData()" class="px-6 py-2.5 rounded-xl accent-gradient-bg font-bold text-sm shadow-lg hover:brightness-110">
+                    <i class="fa-solid fa-floppy-disk mr-1"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
+        <!-- Background Container -->
+        <div id="heroBgContainer" class="absolute inset-0 z-0 bg-[#0A0A0C]">
+            <img id="heroBgImg" alt="Green Land Spa Luxury Ambience" class="w-full h-full object-cover object-center transition-all duration-500">
+            <div class="absolute inset-0 bg-gradient-to-b from-[#0A0A0C]/85 via-[#0A0A0C]/75 to-[#0A0A0C]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center w-full">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#131318]/90 accent-border accent-light-text text-xs sm:text-sm font-medium mb-4 backdrop-blur-md">
+                <i class="fa-solid fa-crown accent-text"></i>
+                <span class="lang-en">VIP Luxury Wellness • Banani, Dhaka</span>
+                <span class="lang-bn hidden">ভিআইপি লাক্সারি ওয়েলনেস • বনানী, ঢাকা</span>
+            </div>
+
+            <h1 class="font-serif-luxury text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide accent-gradient-text mb-2 leading-tight">
+                <span class="lang-en" id="heroBrandEn">Green Land Spa</span>
+                <span class="lang-bn hidden" id="heroBrandBn">গ্রীনল্যান্ড স্পা</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-300 tracking-widest uppercase mb-6">
+                <span class="lang-en">Relax • Rejuvenate • Rebalance</span>
+                <span class="lang-bn hidden">প্রশান্তি • সতেজতা • রাজকীয় সেবা</span>
+            </p>
+
+            <div class="relative mb-6 group cursor-pointer" onclick="document.getElementById('logoUploadInput').click()" title="Tap to change logo">
+                <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 accent-gradient-bg accent-glow transition-transform duration-300 group-hover:scale-105">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-[#0A0A0C] border-2 border-[#0A0A0C] relative">
+                        <img id="heroLogoImg" alt="Green Land Spa Logo" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs font-semibold">
+                            <i class="fa-solid fa-camera text-base mb-1 accent-text"></i>
+                            <span>Change Logo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full max-w-xl bg-[#131318]/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 accent-border shadow-2xl mb-7 text-left">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 mb-3 border-b border-white/10">
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-9 h-9 rounded-lg accent-soft-bg accent-border flex items-center justify-center accent-text flex-shrink-0 mt-0.5">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xs sm:text-sm font-bold text-white">
+                                <span class="lang-en">Banani Location</span>
+                                <span class="lang-bn hidden">বনানী ঠিকানা</span>
+                            </h2>
+                            <p class="text-[11px] sm:text-xs text-gray-400">
+                                <span class="lang-en">House/Building on Road 11, 12th Floor, Banani, Dhaka</span>
+                                <span class="lang-bn hidden">রোড ১১, ১২ তলা, বনানী, ঢাকা-১২১৩</span>
+                            </p>
+                        </div>
+                    </div>
+                    <a href="https://maps.google.com/?q=Banani+Road+11+Dhaka" target="_blank" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl accent-gradient-bg font-bold text-xs shadow-md hover:brightness-110 transition-all flex-shrink-0">
+                        <i class="fa-solid fa-diamond-turn-right"></i> Open Map
+                    </a>
+                </div>
+                <div class="w-full h-44 sm:h-48 rounded-xl overflow-hidden border border-white/10 bg-[#0A0A0C]">
+                    <iframe title="Green Land Spa Banani Road 11 Map" src="https://maps.google.com/maps?q=Banani%20Road%2011,%20Dhaka&t=&z=15&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0 dark-map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
+                <a href="#booking" class="w-full sm:w-auto px-7 py-3.5 rounded-xl accent-gradient-bg font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl hover:brightness-110 transition-all">
+                    <i class="fa-regular fa-calendar-check text-xl"></i>
+                    <span class="lang-en">Book Online Now</span>
+                    <span class="lang-bn hidden">অনলাইনে বুক করুন</span>
+                </a>
+                <a id="heroCallBtn" href="tel:+8801700000000" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#131318] accent-border accent-light-text font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 hover:bg-white/5 transition-all">
+                    <i class="fa-solid fa-phone-volume accent-text"></i>
+                    <span class="lang-en">Call Now: <span class="display-phone">+880 1700-000000</span></span>
+                    <span class="lang-bn hidden">কল করুন: <span class="display-phone">+880 1700-000000</span></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+            <span class="text-xs font-bold tracking-[0.25em] accent-text uppercase block mb-2">
+                <span class="lang-en">Our Signature Therapies</span>
+                <span class="lang-bn hidden">আমাদের স্পেশাল ম্যাসাজ সার্ভিস</span>
+            </span>
+            <h2 class="font-serif-luxury text-2xl sm:text-4xl font-bold text-white mb-3">
+                <span class="lang-en">Luxury Body Massage Services</span>
+                <span class="lang-bn hidden">লাক্সারি বডি ম্যাসাজ ও থেরাপি</span>
+            </h2>
+            <p class="text-sm text-gray-400">
+                <span class="lang-en">Private VIP suites with certified therapists, warm organic oils, and complete hygiene.</span>
+                <span class="lang-bn hidden">অভিজ্ঞ থেরাপিস্ট, খাঁটি অর্গানিক অয়েল এবং শতভাগ প্রাইভেট ও স্বাস্থ্যসম্মত পরিবেশ।</span>
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <!-- Service 1 -->
+            <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center accent-text text-2xl mb-6">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-5">
+                        <span class="lang-en" id="s1NameEn">Aroma Oil Massage</span>
+                        <span class="lang-bn hidden" id="s1NameBn">অ্যারোমা অয়েল ম্যাসাজ</span>
+                    </h3>
+                    <div class="space-y-2 mb-6 text-sm">
+                        <div class="flex justify-between items-center py-1 border-b border-white/5">
+                            <span class="text-gray-400">60 Min</span>
+                            <span class="font-bold accent-text"><span class="editable-price">৳ <span id="s1P60">4,000</span></span></span>
+                        </div>
+                        <div class="flex justify-between items-center py-1 border-b border-white/5">
+                            <span class="text-gray-400">90 Min</span>
+                            <span class="font-bold accent-text"><span class="editable-price">৳ <span id="s1P90">6,000</span></span></span>
+                        </div>
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-gray-400">120 Min</span>
+                            <span class="font-bold accent-text"><span class="editable-price">৳ <span id="s1P120">7,500</span></span></span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="bookService('Aroma Oil Massage')" class="w-full py-3.5 rounded-xl accent-soft-bg text-white font-bold text-sm hover:brightness-110 transition-all border border-[var(--accent-border)]">
+                    <span class="lang-en">Book Now</span>
+                    <span class="lang-bn hidden">বুক করুন</span>
+                </button>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center accent-text text-2xl mb-6">
+                        <i class="fa-solid fa-hands-holding-circle"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-5">
+                        <span class="lang-en" id="s2NameEn">Traditional Thai Massage</span>
+                        <span class="lang-bn hidden" id="s2NameBn">ট্র্যাডিশনাল থাই ম্যাসাজ</span>
+                    </h3>
+                    <div class="space-y-2 mb-6 text-sm">
+                        <div class="flex justify-between items-center py-1 border-b border-white/5">
+                            <span class="text-gray-400">60 Min</span>
+                            <span class="font-bold accent-text"><span class="editable-price">৳ <span id="s2P60">3,500</span></span></span>
+                        </div>
+                        <div class="flex justify-between items-center py-1 border-b border-white/5">
+                            <span class="text-gray-400">90 Min</span>
+                            <span class="font-bold accent-text"><span class="editable-price">৳ <span id="s2P90">5,000</span></span></span>
+                        </div>
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-gray-400">120 Min</span>
+                            <span class="font-bold accent-text"><span class="editable-price">৳ <span id="s2P120">6,500</span></span></span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="bookService('Traditional Thai Massage')" class="w-full py-3.5 rounded-xl accent-soft-bg text-white font-bold text-sm hover:brightness-110 transition-all border border-[var(--accent-border)]">
+                    <span class="lang-en">Book Now</span>
+                    <span class="lang-bn hidden">বুক করুন</span>
+                </button>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center accent-text text-2xl mb-6">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-5">
+                        <span class="lang-en" id="s3NameEn">Head, Neck & Shoulder</span>
+                        <span class="lang-bn hidden" id="s3NameBn">হেড, নেক ও শোল্ডার ম্যাসাজ</span>
+                    </h3>
+                    <div class="space-y-2 mb-6 text-sm">
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-gray-400">45 Min</span>
+                            <span class="font-bold accent-text"><span class="editable-price">৳ <span id="s3P45">2,000</span></span></span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="bookService('Head, Neck & Shoulder Relief')" class="w-full py-3.5 rounded-xl accent-soft-bg text-white font-bold text-sm hover:brightness-110 transition-all border border-[var(--accent-border)]">
+                    <span class="lang-en">Book Now</span>
+                    <span class="lang-bn hidden">বুক করুন</span>
+                </button>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center accent-text text-2xl mb-6">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-5">
+                        <span class="lang-en" id="s4NameEn">Herbal Body Scrub & Steam</span>
+                        <span class="lang-bn hidden" id="s4NameBn">হারবাল বডি স্ক্রাব ও স্টিম</span>
+                    </h3>
+                    <div class="space-y-2 mb-6 text-sm">
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-gray-400">60 Min</span>
+                            <span class="font-bold accent-text"><span class="editable-price">৳ <span id="s4P60">3,200</span></span></span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="bookService('Herbal Body Scrub & Steam')" class="w-full py-3.5 rounded-xl accent-soft-bg text-white font-bold text-sm hover:brightness-110 transition-all border border-[var(--accent-border)]">
+                    <span class="lang-en">Book Now</span>
+                    <span class="lang-bn hidden">বুক করুন</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Booking Section -->
+    <section id="booking" class="py-16 sm:py-24 bg-[#0E0E12] border-y border-white/10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-[0.25em] accent-text uppercase block mb-2">
+                    <span class="lang-en">Reserve Your Spot</span>
+                    <span class="lang-bn hidden">আপনার সিট বুক করুন</span>
+                </span>
+                <h2 class="font-serif-luxury text-2xl sm:text-4xl font-bold text-white mb-3">
+                    <span class="lang-en">Online Booking Form</span>
+                    <span class="lang-bn hidden">অনলাইন বুকিং ফর্ম</span>
+                </h2>
+            </div>
+
+            <div class="surface-card rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1.5"><span class="lang-en">Full Name</span><span class="lang-bn hidden">পুরো নাম</span></label>
+                            <input type="text" id="bName" required class="form-input" placeholder="John Doe / আপনার নাম">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1.5"><span class="lang-en">Phone Number</span><span class="lang-bn hidden">ফোন নম্বর</span></label>
+                            <input type="tel" id="bPhone" required class="form-input" placeholder="017XXXXXXXX">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1.5"><span class="lang-en">Select Service</span><span class="lang-bn hidden">সার্ভিস নির্বাচন করুন</span></label>
+                            <select id="bService" class="form-input appearance-none" required>
+                                <option value="" disabled selected>Select a service...</option>
+                                <option value="Aroma Oil Massage">Aroma Oil Massage</option>
+                                <option value="Traditional Thai Massage">Traditional Thai Massage</option>
+                                <option value="Head, Neck & Shoulder">Head, Neck & Shoulder</option>
+                                <option value="Herbal Body Scrub & Steam">Herbal Body Scrub & Steam</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1.5"><span class="lang-en">Preferred Date</span><span class="lang-bn hidden">পছন্দের তারিখ</span></label>
+                            <input type="date" id="bDate" required class="form-input">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 mb-1.5"><span class="lang-en">Preferred Time</span><span class="lang-bn hidden">পছন্দের সময়</span></label>
+                        <input type="time" id="bTime" required class="form-input">
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl accent-gradient-bg font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg hover:brightness-110 transition-all mt-4">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span class="lang-en">Submit Booking Request</span>
+                        <span class="lang-bn hidden">বুকিং রিকোয়েস্ট পাঠান</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <span class="text-xs font-bold tracking-[0.25em] accent-text uppercase block mb-2">
+                    <span class="lang-en">VIP Packages</span>
+                    <span class="lang-bn hidden">ভিআইপি প্যাকেজসমূহ</span>
+                </span>
+                <h2 class="font-serif-luxury text-2xl sm:text-4xl font-bold text-white mb-3">
+                    <span class="lang-en">Choose Your Session Duration</span>
+                    <span class="lang-bn hidden">আপনার পছন্দের সেশন বেছে নিন</span>
+                </h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch max-w-5xl mx-auto">
+                <!-- Tier 1 -->
+                <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gray-400">Essential Session</span>
+                        <h3 class="font-serif-luxury text-2xl font-bold text-white mt-2 mb-2">60 Mins</h3>
+                        <div class="flex items-baseline gap-1 my-4">
+                            <span class="text-3xl font-bold accent-text">৳ 3,000</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-300 my-6 border-t border-white/10 pt-5">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check accent-text text-xs"></i> Full Body Oil or Thai Massage</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check accent-text text-xs"></i> Private VIP Suite & Shower</li>
+                        </ul>
+                    </div>
+                    <a href="#booking" class="w-full py-3 text-center rounded-xl accent-border accent-light-text hover:bg-white/5 font-bold text-sm transition-all">Book Now</a>
+                </div>
+
+                <!-- Tier 2 -->
+                <div class="bg-[#16161D] rounded-2xl p-6 sm:p-8 accent-border-strong accent-glow relative flex flex-col justify-between transform md:-translate-y-2">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full accent-gradient-bg text-xs font-bold uppercase tracking-wider shadow-md">Popular</div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest accent-text">Royal Combo</span>
+                        <h3 class="font-serif-luxury text-2xl font-bold text-white mt-2 mb-2">90 Mins Signature</h3>
+                        <div class="flex items-baseline gap-1 my-4">
+                            <span class="text-3xl sm:text-4xl font-bold accent-gradient-text">৳ 4,500</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-200 my-6 border-t border-white/15 pt-5">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-crown accent-text text-xs"></i> Full Body Oil + Thai Fusion</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-crown accent-text text-xs"></i> Herbal Body Scrub & Steam</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-crown accent-text text-xs"></i> Private Luxury Room</li>
+                        </ul>
+                    </div>
+                    <a href="#booking" class="w-full py-3.5 text-center rounded-xl accent-gradient-bg font-bold text-sm shadow-lg hover:brightness-110 transition-all">Book Now</a>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gray-400">Ultimate Retreat</span>
+                        <h3 class="font-serif-luxury text-2xl font-bold text-white mt-2 mb-2">120 Mins VIP</h3>
+                        <div class="flex items-baseline gap-1 my-4">
+                            <span class="text-3xl font-bold accent-text">৳ 5,800</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-300 my-6 border-t border-white/10 pt-5">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check accent-text text-xs"></i> Deep Tissue & Aroma Full Body</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check accent-text text-xs"></i> Herbal Scrub & Hot Steam</li>
+                        </ul>
+                    </div>
+                    <a href="#booking" class="w-full py-3 text-center rounded-xl accent-border accent-light-text hover:bg-white/5 font-bold text-sm transition-all">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="location" class="bg-[#0A0A0C] pt-14 pb-10 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <div class="max-w-5xl mx-auto surface-card rounded-3xl p-6 sm:p-10 mb-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-white mb-4">Green Land Spa</h3>
+                    <div class="space-y-3.5 text-sm text-gray-300">
+                        <p class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot accent-text mt-1"></i>
+                            <span>House/Building on Road 11, 12th Floor, Banani, Dhaka</span>
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <i class="fa-solid fa-clock accent-text mt-1"></i>
+                            <span>Open Everyday: 11:00 AM – 11:00 PM</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-[#0A0A0C] rounded-2xl p-6 accent-border text-center">
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Direct Booking Hotline</p>
+                    <p class="text-xl sm:text-2xl font-bold accent-light-text mb-5 display-phone">+880 1700-000000</p>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <a id="footerWhatsappBtn" href="#" target="_blank" class="px-5 py-2.5 rounded-xl accent-gradient-bg font-bold text-xs inline-flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+                        </a>
+                        <a id="footerCallBtn" href="tel:+8801700000000" class="px-5 py-2.5 rounded-xl accent-border accent-light-text font-semibold text-xs inline-flex items-center justify-center gap-2 hover:bg-white/5">
+                            <i class="fa-solid fa-phone"></i> Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center text-xs text-gray-500">
+            <p>© 2026 Green Land Spa • Banani Road 11, Dhaka. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Sticky Bottom Mobile Action Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#0A0A0C]/95 backdrop-blur-lg border-t border-white/10 px-3 py-2.5 grid grid-cols-2 gap-2.5">
+        <a id="mobileCallBtn" href="tel:+8801700000000" class="py-2.5 rounded-xl bg-[#131318] accent-border accent-light-text font-bold text-xs flex items-center justify-center gap-2 active:scale-95 transition-transform">
+            <i class="fa-solid fa-phone accent-text"></i>
+            <span class="lang-en">Call Now</span>
+            <span class="lang-bn hidden">কল করুন</span>
+        </a>
+        <a id="mobileWhatsappBtn" href="#" target="_blank" class="py-2.5 rounded-xl accent-gradient-bg font-bold text-xs flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span class="lang-en">WhatsApp Book</span>
+            <span class="lang-bn hidden">হোয়াটসঅ্যাপ বুকিং</span>
+        </a>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2 rounded-full bg-[#131318] accent-border-strong text-white text-xs font-semibold shadow-2xl items-center gap-2">
+        <i class="fa-solid fa-circle-check accent-text"></i>
+        <span id="toastText">Saved!</span>
+    </div>
+
+    <script>
+        // Default Assets
+        const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+                <defs>
+                    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#1D1A14"/>
+                        <stop offset="100%" stop-color="#070709"/>
+                    </radialGradient>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F7E9B4"/>
+                        <stop offset="50%" stop-color="#D4AF37"/>
+                        <stop offset="100%" stop-color="#9A7218"/>
+                    </linearGradient>
+                </defs>
+                <rect width="300" height="300" fill="url(#bgGrad)"/>
+                <circle cx="150" cy="150" r="136" fill="none" stroke="url(#goldGrad)" stroke-width="4"/>
+                <circle cx="150" cy="150" r="126" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path d="M115 84 L125 62 L140 76 L150 54 L160 76 L175 62 L185 84 Z" fill="url(#goldGrad)"/>
+                <rect x="115" y="87" width="70" height="6" rx="3" fill="url(#goldGrad)"/>
+                <path d="M150 104 C162 124 162 146 150 164 C138 146 138 124 150 104 Z" fill="url(#goldGrad)"/>
+                <path d="M150 164 C132 152 120 132 126 112 C140 124 148 144 150 164 Z" fill="url(#goldGrad)" opacity="0.9"/>
+                <path d="M150 164 C168 152 180 132 174 112 C160 124 152 144 150 164 Z" fill="url(#goldGrad)" opacity="0.9"/>
+                <path d="M150 164 C122 158 102 142 104 124 C122 132 138 148 150 164 Z" fill="url(#goldGrad)" opacity="0.78"/>
+                <path d="M150 164 C178 158 198 142 196 124 C178 132 162 148 150 164 Z" fill="url(#goldGrad)" opacity="0.78"/>
+                <text x="150" y="185" text-anchor="middle" fill="#F3E5AB" font-family="Georgia, serif" font-size="11" letter-spacing="4">VIP</text>
+                <text x="150" y="212" text-anchor="middle" fill="url(#goldGrad)" font-family="Georgia, serif" font-weight="bold" font-size="25">Green Land</text>
+                <text x="150" y="236" text-anchor="middle" fill="url(#goldGrad)" font-family="Georgia, serif" font-weight="bold" font-size="21" letter-spacing="2">SPA</text>
+            </svg>
+        `);
+        const DEFAULT_BG_URL = "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=80";
+
+        const ACCENT_THEMES = {
+            gold: { accent: '#D4AF37', light: '#F3E5AB', dark: '#AA8020', glow: 'rgba(212, 175, 55, 0.32)', border: 'rgba(212, 175, 55, 0.30)', soft: 'rgba(212, 175, 55, 0.12)' },
+            emerald: { accent: '#10B981', light: '#6EE7B7', dark: '#047857', glow: 'rgba(16, 185, 129, 0.32)', border: 'rgba(16, 185, 129, 0.35)', soft: 'rgba(16, 185, 129, 0.14)' },
+            ruby: { accent: '#E11D48', light: '#FDA4AF', dark: '#9F1239', glow: 'rgba(225, 29, 72, 0.32)', border: 'rgba(225, 29, 72, 0.35)', soft: 'rgba(225, 29, 72, 0.14)' },
+            copper: { accent: '#D97706', light: '#FDE68A', dark: '#92400E', glow: 'rgba(217, 119, 6, 0.32)', border: 'rgba(217, 119, 6, 0.35)', soft: 'rgba(217, 119, 6, 0.14)' }
+        };
+
+        let isBangla = false;
+        let currentPhone = localStorage.getItem('gls_phone') || '8801700000000';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLogo = localStorage.getItem('gls_logo') || DEFAULT_LOGO_SVG;
+            const savedBg = localStorage.getItem('gls_bg') || DEFAULT_BG_URL;
+            const savedTheme = localStorage.getItem('gls_theme') || 'gold';
+            const savedIconColor = localStorage.getItem('gls_icon_color');
+
+            setLogoImages(savedLogo);
+            setBgImages(savedBg, false);
+            applyAccentTheme(savedTheme, false);
+            updatePhoneLinks(currentPhone);
+            document.getElementById('phoneInput').value = currentPhone;
+            
+            if (savedIconColor) {
+                applyIconColor(savedIconColor, false);
+                document.getElementById('iconColorInput').value = savedIconColor;
+            }
+
+            loadAdminData();
+            document.getElementById('bDate').valueAsDate = new Date();
+        });
+
+        const adminFields = {
+            'adminBrandEn': 'navBrandEn', 'adminBrandBn': 'navBrandBn', 
+            'adminS1NameEn': 's1NameEn', 'adminS1NameBn': 's1NameBn',
+            'adminS2NameEn': 's2NameEn', 'adminS2NameBn': 's2NameBn',
+            'adminS3NameEn': 's3NameEn', 'adminS3NameBn': 's3NameBn',
+            'adminS4NameEn': 's4NameEn', 'adminS4NameBn': 's4NameBn',
+            'adminS1P60': 's1P60', 'adminS1P90': 's1P90', 'adminS1P120': 's1P120',
+            'adminS2P60': 's2P60', 'adminS2P90': 's2P90', 'adminS2P120': 's2P120',
+            'adminS3P45': 's3P45', 'adminS4P60': 's4P60'
+        };
+
+        function loadAdminData() {
+            const savedData = JSON.parse(localStorage.getItem('gls_admin_data') || '{}');
+            if (savedData.adminBrandEn) {
+                document.getElementById('navBrandEn').textContent = savedData.adminBrandEn;
+                document.getElementById('heroBrandEn').textContent = savedData.adminBrandEn;
+            }
+            if (savedData.adminBrandBn) {
+                document.getElementById('navBrandBn').textContent = savedData.adminBrandBn;
+                document.getElementById('heroBrandBn').textContent = savedData.adminBrandBn;
+            }
+            for (const [adminId, displayId] of Object.entries(adminFields)) {
+                const inputEl = document.getElementById(adminId);
+                const displayEl = document.getElementById(displayId);
+                if (savedData[adminId]) {
+                    if (inputEl) inputEl.value = savedData[adminId];
+                    if (displayEl && adminId.includes('P')) displayEl.textContent = savedData[adminId];
+                    if (displayEl && adminId.includes('Name')) displayEl.textContent = savedData[adminId];
+                } else if (inputEl) {
+                    const currentText = displayEl ? displayEl.textContent.trim() : '';
+                    if(adminId.includes('P') && currentText) {
+                        inputEl.value = currentText.replace('৳ ', '');
+                    } else if(currentText) {
+                        inputEl.value = currentText;
+                    }
+                }
+            }
+        }
+
+        function saveAdminData() {
+            let newData = {};
+            for (const [adminId, displayId] of Object.entries(adminFields)) {
+                const inputEl = document.getElementById(adminId);
+                const displayEl = document.getElementById(displayId);
+                if (inputEl) {
+                    newData[adminId] = inputEl.value;
+                    if (displayEl) displayEl.textContent = inputEl.value;
+                }
+            }
+            document.getElementById('heroBrandEn').textContent = newData['adminBrandEn'] || 'Green Land Spa';
+            document.getElementById('heroBrandBn').textContent = newData['adminBrandBn'] || 'গ্রীনল্যান্ড স্পা';
+            localStorage.setItem('gls_admin_data', JSON.stringify(newData));
+            showToast(isBangla ? 'সব পরিবর্তন সেভ হয়েছে!' : 'All changes saved!');
+            toggleAdminPanel();
+        }
+
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('bName').value;
+            const phone = document.getElementById('bPhone').value;
+            const service = document.getElementById('bService').value;
+            const date = document.getElementById('bDate').value;
+            const time = document.getElementById('bTime').value;
+            const msg = `New Booking Request!\n\nName: ${name}\nPhone: ${phone}\nService: ${service}\nDate: ${date}\nTime: ${time}`;
+            window.open(`https://wa.me/${currentPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+            showToast(isBangla ? 'হোয়াটসঅ্যাপে পাঠানো হচ্ছে...' : 'Redirecting to WhatsApp...');
+            document.getElementById('bookingForm').reset();
+            document.getElementById('bDate').valueAsDate = new Date();
+        }
+
+        function setLogoImages(src) {
+            ['heroLogoImg', 'headerLogoImg', 'previewMiniLogo'].forEach(id => {
+                const el = document.getElementById(id);
+                if(el) el.src = src;
+            });
+        }
+
+        function setBgImages(src, save = true) {
+            const img = document.getElementById('heroBgImg');
+            img.style.display = 'block';
+            document.getElementById('heroBgContainer').style.backgroundColor = '#0A0A0C';
+            img.onerror = () => { img.src = DEFAULT_LOGO_SVG; };
+            img.src = src;
+            document.getElementById('previewMiniBg').src = src;
+            
+            if (save) {
+                localStorage.setItem('gls_bg', src);
+            }
+        }
+
+        function handleImageUpload(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = type === 'logo' ? 500 : 1280;
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                    try {
+                        if (type === 'logo') {
+                            localStorage.setItem('gls_logo', compressedDataUrl);
+                            setLogoImages(compressedDataUrl);
+                            showToast(isBangla ? 'লোগো সেভ হয়েছে!' : 'Logo saved!');
+                        } else {
+                            setBgImages(compressedDataUrl, true);
+                            showToast(isBangla ? 'ব্যাকগ্রাউন্ড সেভ হয়েছে!' : 'Background saved!');
+                        }
+                    } catch (err) {
+                        if (type === 'logo') setLogoImages(compressedDataUrl);
+                        else setBgImages(compressedDataUrl, false);
+                        showToast('Photo updated (not saved)!');
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function saveIconColor() {
+            const color = document.getElementById('iconColorInput').value.trim();
+            if(!color) {
+                applyIconColor('', true);
+                return;
+            }
+            // If user didn't type # but typed valid hex, add #
+            const formattedColor = (color.match(/^[0-9A-F]{6}$/i)) ? '#' + color : color;
+            applyIconColor(formattedColor, true);
+        }
+
+        function applyIconColor(color, notify = true) {
+            if (color) {
+                document.documentElement.style.setProperty('--icon-box-bg', color);
+                localStorage.setItem('gls_icon_color', color);
+            } else {
+                document.documentElement.style.setProperty('--icon-box-bg', 'var(--accent-soft)');
+                localStorage.removeItem('gls_icon_color');
+                document.getElementById('iconColorInput').value = '';
+            }
+            if (notify) showToast(isBangla ? 'আইকন কালার আপডেট হয়েছে!' : 'Icon color updated!');
+        }
+
+        function applyAccentTheme(themeKey, notify = true) {
+            const theme = ACCENT_THEMES[themeKey] || ACCENT_THEMES.gold;
+            const root = document.documentElement;
+            for (const [key, value] of Object.entries(theme)) {
+                root.style.setProperty(`--accent-${key === 'accent' ? '' : key}`, value);
+            }
+            localStorage.setItem('gls_theme', themeKey);
+
+            // If custom icon color is not set, let it follow the accent theme soft color
+            if (!localStorage.getItem('gls_icon_color')) {
+                root.style.setProperty('--icon-box-bg', 'var(--accent-soft)');
+            }
+
+            document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+                if (btn.dataset.themeBtn === themeKey) {
+                    btn.style.borderColor = theme.accent;
+                    btn.style.backgroundColor = 'rgba(255,255,255,0.06)';
+                } else {
+                    btn.style.borderColor = 'rgba(255,255,255,0.1)';
+                    btn.style.backgroundColor = '#1A1A22';
+                }
+            });
+            if (notify) showToast(isBangla ? 'থিম আপডেট হয়েছে!' : 'Theme updated!');
+        }
+
+        function savePhoneNumber() {
+            const raw = document.getElementById('phoneInput').value.replace(/[^0-9]/g, '');
+            if (raw.length < 10) {
+                showToast(isBangla ? 'সঠিক মোবাইল নম্বর দিন' : 'Enter valid number');
+                return;
+            }
+            currentPhone = raw;
+            localStorage.setItem('gls_phone', currentPhone);
+            updatePhoneLinks(currentPhone);
+            showToast(isBangla ? 'নম্বর সেভ হয়েছে!' : 'Number saved!');
+        }
+
+        function updatePhoneLinks(phone) {
+            const formatted = phone.startsWith('880') ? '+' + phone : phone;
+            document.querySelectorAll('.display-phone').forEach(el => el.textContent = formatted);
+            const defaultMsg = encodeURIComponent('Hello Green Land Spa, I would like to book a massage session.');
+            const waUrl = `https://wa.me/${phone}?text=${defaultMsg}`;
+            const telUrl = `tel:+${phone}`;
+            ['headerWhatsappBtn', 'heroWhatsappBtn', 'footerWhatsappBtn', 'mobileWhatsappBtn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = waUrl;
+            });
+            ['heroCallBtn', 'footerCallBtn', 'mobileCallBtn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = telUrl;
+            });
+        }
+
+        function bookService(serviceName) {
+            const msg = isBangla
+                ? `আসসালামু আলাইকুম, আমি "${serviceName}" বুক করতে চাই।`
+                : `Hello, I would like to book "${serviceName}".`;
+            window.open(`https://wa.me/${currentPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function toggleCustomPanel() {
+            const panel = document.getElementById('customPanel');
+            panel.classList.toggle('hidden');
+            panel.classList.toggle('flex');
+        }
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById('adminPanel');
+            panel.classList.toggle('hidden');
+            panel.classList.toggle('flex');
+        }
+
+        function resetCustomization() {
+            localStorage.removeItem('gls_logo');
+            localStorage.removeItem('gls_bg');
+            localStorage.removeItem('gls_theme');
+            localStorage.removeItem('gls_icon_color');
+            setLogoImages(DEFAULT_LOGO_SVG);
+            setBgImages(DEFAULT_BG_URL, false);
+            applyAccentTheme('gold', false);
+            applyIconColor('', false);
+            showToast('Reset to default');
+        }
+
+        function toggleLanguage() {
+            isBangla = !isBangla;
+            document.querySelectorAll('.lang-en').forEach(el => el.classList.toggle('hidden', isBangla));
+            document.querySelectorAll('.lang-bn').forEach(el => el.classList.toggle('hidden', !isBangla));
+            document.getElementById('langBtnText').textContent = isBangla ? 'English' : 'বাংলা';
+        }
+
+        let toastTimer;
+        function showToast(text) {
+            const toast = document.getElementById('toastBanner');
+            document.getElementById('toastText').textContent = text;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+
+        ['customPanel', 'adminPanel'].forEach(id => {
+            document.getElementById(id).addEventListener('click', (e) => {
+                if (e.target.id === id) {
+                    if(id === 'customPanel') toggleCustomPanel();
+                    if(id === 'adminPanel') toggleAdminPanel();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
